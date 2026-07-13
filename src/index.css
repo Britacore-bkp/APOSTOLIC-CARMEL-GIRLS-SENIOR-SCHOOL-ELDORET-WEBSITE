@@ -170,3 +170,7 @@
     animation: tour-button-image 11.2s infinite;
   }
 }
+body {
+     opacity: 0.95; 
+     backdrop-filter: blur(20px);
+   }
