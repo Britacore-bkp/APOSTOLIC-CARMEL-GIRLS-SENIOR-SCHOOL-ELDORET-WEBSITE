@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { AdmissionsPreview } from "@/components/AdmissionsPreview";
 import { About } from "@/components/About";
 import { History } from "@/components/History";
 import { ActivitiesPreview } from "@/components/Activities";
@@ -28,6 +29,7 @@ const Index = () => {
     <main className="min-h-screen bg-background">
       <Navbar />
       <Hero />
+      <AdmissionsPreview />
       <About />
       <Staff />
       <History />

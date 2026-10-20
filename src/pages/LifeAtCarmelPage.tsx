@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { Facilities } from "@/components/Facilities";
 import { Activities } from "@/components/Activities";
 import { Gallery } from "@/components/Gallery";
+import { SchoolVideo } from "@/components/SchoolVideo";
 import { Footer } from "@/components/Footer";
 
 const LifeAtCarmelPage = () => {
@@ -22,6 +23,7 @@ const LifeAtCarmelPage = () => {
       <Facilities />
       <Activities />
       <Gallery />
+      <SchoolVideo />
       <Footer />
     </main>
   );

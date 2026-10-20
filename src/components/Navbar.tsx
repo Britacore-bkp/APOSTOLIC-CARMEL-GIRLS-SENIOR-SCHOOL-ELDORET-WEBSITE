@@ -22,7 +22,7 @@ export const Navbar = () => {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const location = useLocation();
   const isHome = location.pathname === "/";
-  const solid = scrolled || !isHome;
+  const solid = scrolled || !isHome || open;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -38,7 +38,7 @@ export const Navbar = () => {
         solid ? "glass shadow-soft border-b border-border/60 py-3" : "bg-transparent py-5"
       )}
     >
-      <nav className="container flex items-center justify-between">
+      <nav aria-label="Main navigation" className="container flex items-center justify-between gap-2">
         <Link
           to="/"
           className={cn(
@@ -58,7 +58,7 @@ export const Navbar = () => {
           </span>
           <span>
             <span className="text-[maroon]">Apostolic Carmel</span><span className="text-accent">.</span>
-            <span className={cn("block text-[12px] tracking-[0.2em] uppercase font-sans font-medium opacity-70 text-[maroon]")}>
+            <span className={cn("block text-[10px] sm:text-[12px] tracking-[0.12em] sm:tracking-[0.2em] uppercase font-sans font-medium opacity-70 text-[maroon]")}>
               Girls' Senior School Eldoret
             </span>
           </span>
@@ -112,9 +112,7 @@ export const Navbar = () => {
             to="/admissions"
             className={cn(
               "inline-flex items-center px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300",
-              solid
-                ? "border border-primary/20 text-primary hover:bg-primary hover:text-primary-foreground"
-                : "border border-white/45 text-white hover:bg-white hover:text-primary"
+              "bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             )}
           >
 
@@ -137,18 +135,27 @@ export const Navbar = () => {
           onClick={() => setOpen((v) => !v)}
           className={cn("lg:hidden p-2", solid ? "text-primary" : "text-white")}
           aria-label="Toggle menu"
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
         >
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </nav>
 
       <div
+        id="mobile-navigation"
+        hidden={!open}
         className={cn(
-          "lg:hidden overflow-hidden transition-all duration-500 ease-smooth",
-          open ? "max-h-[600px] mt-4" : "max-h-0"
+          "lg:hidden bg-background overflow-y-auto overscroll-contain",
+          open ? "max-h-[calc(100dvh-100px)] mt-4" : "max-h-0"
         )}
       >
         <ul className="container flex flex-col gap-1 pb-4">
+          <li>
+            <Link to="/admissions" onClick={() => setOpen(false)} className="block rounded-full bg-primary px-5 py-3 text-center font-semibold text-primary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              Admissions
+            </Link>
+          </li>
           <li>
             <Link
               to="/"
@@ -169,20 +176,13 @@ export const Navbar = () => {
               Events & News
             </Link>
           </li>
-          <Link
-            to="/admissions"
-            onClick={() => setOpen(false)}
-            className="mt-2 mx-4 inline-flex items-center justify-center px-5 py-3 rounded-full border border-primary/20 text-primary font-medium"
-          >
-            Admissions
-          </Link>
-          <Link
+          <li><Link
             to="/join-our-community"
             onClick={() => setOpen(false)}
             className="mx-4 inline-flex items-center justify-center px-5 py-3 rounded-full bg-accent text-accent-foreground font-medium"
           >
             Vacancies
-          </Link>
+          </Link></li>
         </ul>
       </div>
     </header>

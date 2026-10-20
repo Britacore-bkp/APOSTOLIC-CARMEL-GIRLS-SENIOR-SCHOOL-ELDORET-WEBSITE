@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useReveal } from "@/hooks/useReveal";
 import g1 from "@/assets/gallery-1.jpg";
-import g2 from "@/assets/gallery-2.jpg";
 import g3 from "@/assets/gallery-3.jpg";
 import g4 from "@/assets/gallery-4.jpg";
 import g5 from "@/assets/gallery-5.jpg";
@@ -18,7 +17,7 @@ import g14 from "@/assets/event-cultural.jpg";
 
 const images = [
   { src: g1, alt: "Aerial view of campus" },
-  { src: g2, alt: "Classroom in session" },
+  { src: "/school-media/students.jpg", alt: "Apostolic Carmel students and a staff member gathered outside the school building" },
   { src: g3, alt: "Students in courtyard" },
   { src: g4, alt: "Students reading in library" },
   { src: g5, alt: "Students around campus" },
@@ -71,6 +70,11 @@ export const Gallery = () => {
             Moments that shape us.
           </h2>
         </div>
+
+        <figure className="mb-8 overflow-hidden rounded-2xl bg-card shadow-card">
+          <img src="/school-media/students.jpg" alt="Apostolic Carmel students and a staff member gathered outside the school building" width={1280} height={567} loading="lazy" decoding="async" className="aspect-[1280/567] w-full object-cover" />
+          <figcaption className="px-5 py-4 text-sm text-muted-foreground">Growing together in the Carmelite school community.</figcaption>
+        </figure>
 
         <div className="relative rounded-2xl overflow-hidden shadow-elegant aspect-[16/9] bg-primary">
           {images.map((img, i) => (

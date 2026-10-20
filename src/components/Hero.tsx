@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const heroImages = [
   "/hero/1.jpg",
@@ -27,7 +28,7 @@ export const Hero = () => {
   return (
     <section
       id="home"
-      className="relative h-screen min-h-[640px] w-full overflow-hidden bg-primary"
+      className="relative min-h-[760px] min-h-[max(760px,100svh)] w-full overflow-hidden bg-primary"
     >
       {/* Auto-scrolling hero image carousel */}
       <div className="absolute inset-0">
@@ -48,11 +49,11 @@ export const Hero = () => {
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(17,39,24,0.72)_0%,rgba(11,37,26,0.38)_42%,rgba(31,58,46,0.04)_100%)]" />
       </div>
       {/* Content */}
-      <div className="relative z-10 h-full container flex flex-col justify-center items-start text-white pt-20">
+      <div className="relative z-10 container flex min-h-[max(760px,100svh)] flex-col justify-center items-start text-white pt-28 pb-24">
         
 
         <h1
-          className="mt-6 font-display text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-semibold leading-[1.02] max-w-5xl animate-fade-in-slow"
+          className="mt-6 font-display text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-semibold leading-[1.02] max-w-5xl animate-fade-in-slow"
           style={{ animationDelay: "200ms" }}
         >
           Apostolic Carmel
@@ -66,14 +67,20 @@ export const Hero = () => {
           className="mt-6 max-w-xl text-lg md:text-xl text-white/90 font-light leading-relaxed animate-fade-in"
           style={{ animationDelay: "500ms" }}
         >
-          <span className="font-serif-alt italic">"Seeking the Heights"</span>  empowering young
-          women through faith, knowledge, and character at Racecourse, Eldoret.
+          <span className="block font-serif-alt text-2xl italic text-white">More than just a school</span>
+          <span className="mt-2 block">A place where your child grows in wisdom, heart and faith</span>
         </p>
 
         <div
           className="mt-10 flex flex-wrap items-center gap-4 animate-fade-in"
           style={{ animationDelay: "700ms" }}
         >
+          <Link
+            to="/admissions#admission-form"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-4 font-semibold text-primary shadow-elegant hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors"
+          >
+            Apply for Admission <ArrowRight size={18} aria-hidden="true" />
+          </Link>
           <a
             href="/virtual-tour"
             className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-accent px-7 py-4 font-semibold text-accent-foreground shadow-elegant hover:shadow-hero hover:-translate-y-0.5 transition-all duration-500 ease-smooth"
@@ -99,12 +106,6 @@ export const Hero = () => {
               size={18}
               className="relative z-10 transition-transform duration-300 group-hover:translate-x-1"
             />
-          </a>
-          <a
-            href="#about"
-            className="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-white/40 bg-[rgba(31,58,46,0.22)] text-white font-medium backdrop-blur-sm hover:bg-[rgba(20,43,34,0.72)] hover:border-white/55 hover:-translate-y-0.5 transition-all duration-500 ease-smooth"
-          >
-            Explore School
           </a>
         </div>
       </div>
