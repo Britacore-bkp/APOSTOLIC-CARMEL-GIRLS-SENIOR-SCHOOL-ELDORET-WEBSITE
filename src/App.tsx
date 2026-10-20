@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { CookieConsent } from "@/components/CookieConsent";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
@@ -11,7 +11,6 @@ import Index from "./pages/Index.tsx";
 import AdmissionsPage from "./pages/AdmissionsPage.tsx";
 import AlumniPage from "./pages/AlumniPage.tsx";
 import AlumniAssociationPage from "./pages/AlumniAssociationPage.tsx";
-import CurriculaPage from "./pages/CurriculaPage.tsx";
 import EventsNewsPage from "./pages/EventsNewsPage.tsx";
 import JoinOurTeamPage from "./pages/JoinOurTeamPage.tsx";
 import LifeAtCarmelPage from "./pages/LifeAtCarmelPage.tsx";
@@ -46,7 +45,8 @@ const App = () => (
         <CookieConsent />
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/curricula" element={<CurriculaPage />} />
+          <Route path="/curricula" element={<Navigate to="/admissions#pathways" replace />} />
+          <Route path="/co-curricular" element={<Navigate to="/life-at-carmel#activities" replace />} />
           <Route path="/join-our-team" element={<JoinOurTeamPage />} />
           <Route path="/join-our-community" element={<JoinOurTeamPage />} />
           <Route path="/admissions" element={<AdmissionsPage />} />

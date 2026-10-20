@@ -1,5 +1,7 @@
 # Immediate admissions improvements
 
+For the subsequent nine-point school restructuring and pending upload instructions, see [SCHOOL-CHANGES-HANDOVER.md](SCHOOL-CHANGES-HANDOVER.md). That request supersedes this document's original scope restrictions and some navigation/layout details below.
+
 Implemented in the existing React/Vite website. Existing routes, SEO metadata, Supabase configuration, database schema, and admin admission workflow are preserved. No deployment or production database writes were performed.
 
 ## Changes

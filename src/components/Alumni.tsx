@@ -61,12 +61,6 @@ export const Alumni = () => {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <button onClick={prev} className="w-11 h-11 rounded-full border border-white/20 hover:bg-white hover:text-primary transition-all inline-flex items-center justify-center" aria-label="Previous"><ChevronLeft size={18} /></button>
             <button onClick={next} className="w-11 h-11 rounded-full border border-white/20 hover:bg-white hover:text-primary transition-all inline-flex items-center justify-center" aria-label="Next"><ChevronRight size={18} /></button>
-            <a
-              href="/alumni-association"
-              className="inline-flex items-center px-6 py-3 rounded-full bg-accent text-accent-foreground font-medium hover:shadow-elegant transition-all"
-            >
-              Join Alumni Association
-            </a>
           </div>
         </div>
       </div>

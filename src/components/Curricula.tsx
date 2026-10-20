@@ -1,3 +1,4 @@
+import { pathways } from "@/content/pathways";
 import { useReveal } from "@/hooks/useReveal";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 
@@ -5,24 +6,6 @@ const data = [
   { name: "STEM", value: 45, color: "hsl(150 40% 25%)" },
   { name: "Social Sciences", value: 30, color: "hsl(40 60% 50%)" },
   { name: "Arts", value: 25, color: "hsl(150 30% 50%)" },
-];
-
-const pathways = [
-  {
-    pathway: "STEM",
-    subjects: "Mathematics, Physics, Chemistry, Biology, Computer Studies",
-    careers: "Engineering, Medicine, Data Science, Research",
-  },
-  {
-    pathway: "Social Sciences",
-    subjects: "History, Geography, CRE, Business Studies, Fasihi, Literature, Agriculture, Languages",
-    careers: "Law, Public Policy, Education, Diplomacy",
-  },
-  {
-    pathway: "Arts & Sports Science",
-    subjects: "Music, Fine Art, Drama, Physical Education",
-    careers: "Creative Industries, Communications, Sports Science",
-  },
 ];
 
 export const Curricula = () => {
@@ -118,7 +101,7 @@ export const Curricula = () => {
                 {pathways.map((p, i) => (
                   <tr key={p.pathway} className={i % 2 ? "bg-secondary/40" : ""}>
                     <td className="px-6 py-5 font-medium text-primary">{p.pathway}</td>
-                    <td className="px-6 py-5 text-muted-foreground">{p.subjects}</td>
+                    <td className="px-6 py-5 text-muted-foreground">{p.subjects.join(", ")}</td>
                     <td className="px-6 py-5 text-muted-foreground">{p.careers}</td>
                   </tr>
                 ))}

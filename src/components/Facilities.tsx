@@ -40,7 +40,7 @@ export const FacilitiesPreview = () => {
             </p>
           </div>
           <Link
-            to="/life-at-carmel#facilities"
+            to="/virtual-tour"
             className="inline-flex items-center px-6 py-3 rounded-full bg-primary text-primary-foreground font-medium hover:bg-primary/90 hover:shadow-elegant transition-all duration-300"
           >
             View More
@@ -51,7 +51,7 @@ export const FacilitiesPreview = () => {
           {preview.map((f, i) => (
             <Link
               key={f.title}
-              to="/life-at-carmel#facilities"
+              to="/virtual-tour"
               className="group relative aspect-[4/5] overflow-hidden rounded-xl shadow-card bg-card focus:outline-none focus:ring-2 focus:ring-accent"
               style={{ animationDelay: `${i * 80}ms` }}
             >

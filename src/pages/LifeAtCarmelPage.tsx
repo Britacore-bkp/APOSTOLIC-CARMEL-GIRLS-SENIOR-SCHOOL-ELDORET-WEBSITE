@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { PageHeader } from "@/components/PageHeader";
-import { Facilities } from "@/components/Facilities";
+import { PublishedDocuments } from "@/components/PublishedDocuments";
+import { DOCUMENT_CATEGORIES } from "@/lib/publishedDocuments";
 import { Activities } from "@/components/Activities";
 import { Gallery } from "@/components/Gallery";
 import { SchoolVideo } from "@/components/SchoolVideo";
@@ -18,10 +19,12 @@ const LifeAtCarmelPage = () => {
       <PageHeader
         eyebrow="Life at ACGSS"
         title="Highschool life shaped by faith, friendship, and growth."
-        text="Explore facilities, clubs, co-curricular life, boarding spaces, creative activities, and everyday moments around campus."
+        text="Explore clubs, co-curricular life, creative activities, and everyday moments around campus."
       />
-      <Facilities />
       <Activities />
+      <div id="co-curricular-calendar" className="container scroll-mt-28 pb-16">
+        <PublishedDocuments category={DOCUMENT_CATEGORIES.calendar} title="Co-curricular event calendar" emptyText="Please contact the school office for the latest co-curricular dates. The calendar will be available here when published." />
+      </div>
       <Gallery />
       <SchoolVideo />
       <Footer />

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { PageHeader } from "@/components/PageHeader";
 import { Alumni } from "@/components/Alumni";
+import { AlumniConnections } from "@/components/AlumniConnections";
 import { Footer } from "@/components/Footer";
 
 const AlumniPage = () => {
@@ -18,6 +19,7 @@ const AlumniPage = () => {
         text="Celebrate alumni stories and connect with the wider Apostolic ACGSS, Eldoret community."
       />
       <Alumni />
+      <AlumniConnections />
       <Footer />
     </main>
   );

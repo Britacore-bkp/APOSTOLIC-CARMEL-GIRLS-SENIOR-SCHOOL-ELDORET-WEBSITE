@@ -5,15 +5,15 @@ import { cn } from "@/lib/utils";
 
 const aboutLinks = [
   { href: "/#about", label: "About Us" },
-  { href: "/life-at-carmel", label: "Life at ACGSS" },
-  { href: "/life-at-carmel#facilities", label: "Our Facilities" },
   { href: "/staff", label: "Staff" },
   { href: "/alumni", label: "Alumni" },
 ];
 
-const curriculaLinks = [
-  { href: "/curricula", label: "Curricula" },
-  { href: "/life-at-carmel#activities", label: "Co-Curricular" },
+const mainLinks = [
+  { href: "/", label: "Home" },
+  { href: "/join-our-community", label: "Vacancies" },
+  { href: "/life-at-carmel", label: "Life at ACGSS" },
+  { href: "/#events", label: "Events & News" },
 ];
 
 export const Navbar = () => {
@@ -38,7 +38,7 @@ export const Navbar = () => {
         solid ? "glass shadow-soft border-b border-border/60 py-3" : "bg-transparent py-5"
       )}
     >
-      <nav aria-label="Main navigation" className="container flex items-center justify-between gap-2">
+      <nav aria-label="Main navigation" className="container flex items-center justify-start gap-2">
         <Link
           to="/"
           className={cn(
@@ -64,76 +64,20 @@ export const Navbar = () => {
           </span>
         </Link>
 
-        <ul className="hidden lg:flex items-center gap-7">
-          <li>
-            <Link
-              to="/"
-              className={cn(
-                "text-sm font-medium relative group transition-colors",
-                solid ? "text-foreground/80 hover:text-primary" : "text-white/90 hover:text-white"
-              )}
-            >
-              Home
-              <span className="absolute -bottom-1 left-0 w-0 h-px bg-accent transition-all duration-300 group-hover:w-full" />
-            </Link>
-          </li>
-          <NavDropdown
-            id="about"
-            label="About"
-            items={aboutLinks}
-            solid={solid}
-            activeMenu={activeMenu}
-            setActiveMenu={setActiveMenu}
-          />
-          <NavDropdown
-            id="curricula"
-            label="Curricula"
-            items={curriculaLinks}
-            solid={solid}
-            activeMenu={activeMenu}
-            setActiveMenu={setActiveMenu}
-          />
-          <li>
-            <Link
-              to="/#events"
-              className={cn(
-                "text-sm font-medium relative group transition-colors",
-                solid ? "text-foreground/80 hover:text-primary" : "text-white/90 hover:text-white"
-              )}
-            >
-              Events & News
-              <span className="absolute -bottom-1 left-0 w-0 h-px bg-accent transition-all duration-300 group-hover:w-full" />
-            </Link>
-          </li>
+        <ul className="ml-6 hidden xl:flex items-center gap-5">
+          {mainLinks.slice(0, 2).map((item) => (
+            <li key={item.href}><Link to={item.href} className={cn("inline-flex rounded-full px-3 py-2.5 text-sm font-medium transition-colors", item.label === "Vacancies" ? "bg-accent text-primary hover:bg-secondary" : solid ? "text-foreground/80 hover:text-primary" : "text-white/90 hover:text-white")}>{item.label}</Link></li>
+          ))}
+          <NavDropdown id="about" label="About" items={aboutLinks} solid={solid} activeMenu={activeMenu} setActiveMenu={setActiveMenu} />
+          {mainLinks.slice(2).map((item) => (
+            <li key={item.href}><Link to={item.href} className={cn("text-sm font-medium transition-colors", solid ? "text-foreground/80 hover:text-primary" : "text-white/90 hover:text-white")}>{item.label}</Link></li>
+          ))}
+          <li><Link to="/admissions" className="inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">Admissions</Link></li>
         </ul>
-
-        <div className="hidden lg:flex items-center gap-3">
-          <Link
-            to="/admissions"
-            className={cn(
-              "inline-flex items-center px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300",
-              "bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-            )}
-          >
-
-            Admissions
-          </Link>
-          <Link
-            to="/join-our-community"
-            className={cn(
-              "inline-flex items-center px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300",
-              solid
-                ? "bg-accent text-accent-foreground hover:bg-accent/90 hover:shadow-elegant"
-                : "bg-accent text-accent-foreground hover:bg-accent/90"
-            )}
-          >
-           Vacancies
-          </Link>
-        </div>
 
         <button
           onClick={() => setOpen((v) => !v)}
-          className={cn("lg:hidden p-2", solid ? "text-primary" : "text-white")}
+          className={cn("xl:hidden ml-auto p-2", solid ? "text-primary" : "text-white")}
           aria-label="Toggle menu"
           aria-expanded={open}
           aria-controls="mobile-navigation"
@@ -146,7 +90,7 @@ export const Navbar = () => {
         id="mobile-navigation"
         hidden={!open}
         className={cn(
-          "lg:hidden bg-background overflow-y-auto overscroll-contain",
+          "xl:hidden bg-background overflow-y-auto overscroll-contain",
           open ? "max-h-[calc(100dvh-100px)] mt-4" : "max-h-0"
         )}
       >
@@ -156,33 +100,10 @@ export const Navbar = () => {
               Admissions
             </Link>
           </li>
-          <li>
-            <Link
-              to="/"
-              onClick={() => setOpen(false)}
-              className="block py-3 px-4 rounded-lg text-foreground hover:bg-secondary transition-colors"
-            >
-              Home
-            </Link>
-          </li>
+          {mainLinks.map((item) => (
+            <li key={item.href}><Link to={item.href} onClick={() => setOpen(false)} className={cn("block rounded-lg px-4 py-3 font-medium transition-colors", item.label === "Vacancies" ? "bg-accent text-primary" : "text-foreground hover:bg-secondary")}>{item.label}</Link></li>
+          ))}
           <MobileGroup label="About" items={aboutLinks} onNavigate={() => setOpen(false)} />
-          <MobileGroup label="Curricula" items={curriculaLinks} onNavigate={() => setOpen(false)} />
-          <li>
-            <Link
-              to="/#events"
-              onClick={() => setOpen(false)}
-              className="block py-3 px-4 rounded-lg text-foreground hover:bg-secondary transition-colors"
-            >
-              Events & News
-            </Link>
-          </li>
-          <li><Link
-            to="/join-our-community"
-            onClick={() => setOpen(false)}
-            className="mx-4 inline-flex items-center justify-center px-5 py-3 rounded-full bg-accent text-accent-foreground font-medium"
-          >
-            Vacancies
-          </Link></li>
         </ul>
       </div>
     </header>

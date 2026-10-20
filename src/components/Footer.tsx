@@ -153,7 +153,7 @@ export const Footer = () => {
 
           <FooterList title="Explore" items={[
             { label: "About", href: "/#about" },
-            { label: "Curricula", href: "/curricula" },
+            { label: "Learning Pathways", href: "/admissions#pathways" },
             { label: "Admissions", href: "/admissions" },
             { label: "Life at ACGSS", href: "/life-at-carmel" },
             { label: "Virtual Tour", href: "/virtual-tour" },

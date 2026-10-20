@@ -1,18 +1,19 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, GraduationCap, Send, Upload, Users } from "lucide-react";
 import { toast } from "sonner";
-import { FloatingImageCardStack, type FloatingImageCard } from "@/components/FloatingImageCardStack";
+import { StaffProfiles } from "@/components/StaffProfiles";
+import { academicStaff, supportStaff } from "@/content/schoolCommunity";
+import { PublishedDocuments } from "@/components/PublishedDocuments";
+import { DOCUMENT_CATEGORIES } from "@/lib/publishedDocuments";
 import { useReveal } from "@/hooks/useReveal";
 import { supabase, DOWNLOADS_BUCKET } from "@/lib/supabaseClient";
 import principal from "@/assets/Principal.jpg";
 import deputyPrincipal from "@/assets/staff/IMG_20260515_094921_674.jpg.jpeg";
 
 const categories = [
-  { label: "Academic Staff", desc: "Subject specialists across all pathways." },
-  { label: "Pastoral Care", desc: "Counsellors and chaplains supporting every student." },
-  { label: "Boarding Mistresses", desc: "Caring guardians of our boarding community." },
-  { label: "Support Staff", desc: "Administration, catering, and grounds teams." },
+  { label: "Academic Staff", desc: "Subject specialists across all pathways, including teachers serving as Boarding Mistresses.", profiles: academicStaff },
+  { label: "Support Staff", desc: "Pastoral care, counselling, chaplaincy, administration, catering, and grounds teams.", profiles: supportStaff },
 ];
 
 const leadershipMessages = [
@@ -44,11 +45,6 @@ const leadershipMessages = [
     ],
   },
 ];
-
-const staffGalleryImages = import.meta.glob("/src/assets/staff/*.{jpg,jpeg,png,webp}", {
-  import: "default",
-  query: "?url",
-}) as Record<string, () => Promise<string>>;
 
 const nonTeachingPositions = [
   "Cook/Chef",
@@ -115,47 +111,6 @@ const kenyaCounties = [
 
 const degreeOptions = ["Bachelor's", "Master's", "Doctorate", "Diploma", "Certificate"];
 const teachingExperienceOptions = ["0-1 years", "2-4 years", "5-7 years", "8-12 years", "13+ years"];
-
-const staffGalleryDetails = [
-  { label: "School teaching  staff", chip: "faculty" },
-  { label: "School teaching  staff", chip: "faculty" },
-  { label: "School teaching  staff", chip: "faculty" },
-  { label: "School teaching  staff", chip: "faculty" },
-  { label: "School teaching  staff", chip: "faculty" },
-  { label: "Sr. Joanita ", chip: "AC-School Principal" },
-  { label: "Sr. Joanita", chip: "AC-School Principal" },
-  { label: "Sr. Lindah  ", chip: "Deputy principal" },
-  { label: "Sr. Lindah", chip: "Deputy principal" },
-  { label: "Sr. Lindah", chip: "Deputy principal" },
-  { label: "Support staff", chip: "Support staff" },
-  { label: "Sr. Joanita AC with the support staff", chip: "support staff" },
-];
-
-const excludedStaffGalleryImage = "/src/assets/staff/IMG_20260515_092959_362.jpg.jpeg";
-
-const loadStaffGalleryCards = async (): Promise<FloatingImageCard[]> => {
-  const galleryEntries = Object.entries(staffGalleryImages)
-    .sort(([a], [b]) => a.localeCompare(b))
-    .filter(([path]) => path !== excludedStaffGalleryImage);
-
-  const entries = await Promise.all(
-    galleryEntries.map(async ([, loadImage], index) => {
-      const details = staffGalleryDetails[index] ?? {
-        label: `Staff Member ${String(index + 1).padStart(2, "0")}`,
-        chip: "Staff",
-      };
-
-      return {
-        src: await loadImage(),
-        label: details.label,
-        chip: details.chip,
-        alt: `${details.label}, ${details.chip}`,
-      };
-    })
-  );
-
-  return entries;
-};
 
 export const Staff = () => {
   const ref = useReveal<HTMLDivElement>();
@@ -224,19 +179,6 @@ export const Staff = () => {
 
 export const StaffDirectory = () => {
   const ref = useReveal<HTMLDivElement>();
-  const [staffGalleryCards, setStaffGalleryCards] = useState<FloatingImageCard[]>([]);
-
-  useEffect(() => {
-    let active = true;
-
-    loadStaffGalleryCards().then((cards) => {
-      if (active) setStaffGalleryCards(cards);
-    });
-
-    return () => {
-      active = false;
-    };
-  }, []);
 
   return (
     <section className="py-20 md:py-28 bg-background">
@@ -306,18 +248,6 @@ export const StaffDirectory = () => {
             </div>
           </div>
 
-          <div className="mt-12">
-            <span className="text-base font-semibold tracking-widest uppercase text-accent">Staff Gallery</span>
-            <h3 className="mt-3 font-display text-3xl md:text-4xl font-semibold text-primary">
-              People who shape daily school life.
-            </h3>
-            <div className="mt-8">
-              {staffGalleryCards.length > 0 && (
-                <FloatingImageCardStack cards={staffGalleryCards} className="mx-0" />
-              )}
-            </div>
-          </div>
-
           <div className="mt-10 grid sm:grid-cols-2 gap-5">
             {categories.map((c) => (
               <article key={c.label} className="p-6 rounded-2xl bg-card border border-border/60 shadow-soft">
@@ -326,6 +256,7 @@ export const StaffDirectory = () => {
                 </div>
                 <h3 className="font-display text-2xl font-semibold text-primary">{c.label}</h3>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{c.desc}</p>
+                <StaffProfiles profiles={c.profiles} />
               </article>
             ))}
           </div>
@@ -479,6 +410,8 @@ export const JoinOurCommunitySection = ({ sticky = false }: { sticky?: boolean }
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           <button
             type="button"
+            aria-pressed={activeForm === "non-teaching"}
+            aria-controls="vacancy-notices"
             onClick={() => switchForm("non-teaching")}
             className={`rounded-2xl border p-5 text-left transition-all ${
               activeForm === "non-teaching"
@@ -495,6 +428,8 @@ export const JoinOurCommunitySection = ({ sticky = false }: { sticky?: boolean }
 
           <button
             type="button"
+            aria-pressed={activeForm === "teaching"}
+            aria-controls="vacancy-notices"
             onClick={() => switchForm("teaching")}
             className={`rounded-2xl border p-5 text-left transition-all ${
               activeForm === "teaching"
@@ -507,6 +442,14 @@ export const JoinOurCommunitySection = ({ sticky = false }: { sticky?: boolean }
             <p className="mt-2 text-sm text-muted-foreground">
               Complete the Teacher Application form below to apply for a teaching vacancy. Only shortlisted candidates will be invited for interviews.</p>
           </button>
+        </div>
+
+        <div id="vacancy-notices" className="mt-8 scroll-mt-28">
+          <PublishedDocuments
+            category={activeForm === "teaching" ? DOCUMENT_CATEGORIES.teaching : DOCUMENT_CATEGORIES.nonTeaching}
+            title={activeForm === "teaching" ? "Teaching vacancy notices" : "Non-teaching vacancy notices"}
+            emptyText="No vacancy notices are currently published here. Please confirm available positions with the school office before applying."
+          />
         </div>
 
         <form

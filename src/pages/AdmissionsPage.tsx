@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { PageHeader } from "@/components/PageHeader";
 import { Admissions } from "@/components/Admissions";
+import { AdmissionPathways } from "@/components/AdmissionPathways";
 import { Footer } from "@/components/Footer";
 
 const AdmissionsPage = () => {
@@ -18,6 +19,7 @@ const AdmissionsPage = () => {
         text="Find admission contacts, pathway preferences, and the application form for the upcoming intake."
       />
       <Admissions />
+      <AdmissionPathways />
       <Footer />
     </main>
   );
