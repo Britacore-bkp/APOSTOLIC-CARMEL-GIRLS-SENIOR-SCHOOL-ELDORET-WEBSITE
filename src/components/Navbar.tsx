@@ -11,7 +11,6 @@ const aboutLinks = [
 
 const mainLinks = [
   { href: "/", label: "Home" },
-  { href: "/join-our-community", label: "Vacancies" },
   { href: "/life-at-carmel", label: "Life at ACGSS" },
   { href: "/#events", label: "Events & News" },
 ];
@@ -64,14 +63,15 @@ export const Navbar = () => {
           </span>
         </Link>
 
-        <ul className="ml-6 hidden xl:flex items-center gap-5">
-          {mainLinks.slice(0, 2).map((item) => (
-            <li key={item.href}><Link to={item.href} className={cn("inline-flex rounded-full px-3 py-2.5 text-sm font-medium transition-colors", item.label === "Vacancies" ? "bg-accent text-primary hover:bg-secondary" : solid ? "text-foreground/80 hover:text-primary" : "text-white/90 hover:text-white")}>{item.label}</Link></li>
+        <ul className="ml-auto hidden xl:flex items-center gap-5">
+          {mainLinks.slice(0, 1).map((item) => (
+            <li key={item.href}><Link to={item.href} className={cn("inline-flex rounded-full px-3 py-2.5 text-sm font-medium transition-colors", solid ? "text-foreground/80 hover:text-primary" : "text-white/90 hover:text-white")}>{item.label}</Link></li>
           ))}
           <NavDropdown id="about" label="About" items={aboutLinks} solid={solid} activeMenu={activeMenu} setActiveMenu={setActiveMenu} />
-          {mainLinks.slice(2).map((item) => (
+          {mainLinks.slice(1).map((item) => (
             <li key={item.href}><Link to={item.href} className={cn("text-sm font-medium transition-colors", solid ? "text-foreground/80 hover:text-primary" : "text-white/90 hover:text-white")}>{item.label}</Link></li>
           ))}
+          <li><Link to="/join-our-community" className="inline-flex rounded-full bg-accent px-3 py-2.5 text-sm font-medium text-primary hover:bg-secondary">Vacancies</Link></li>
           <li><Link to="/admissions" className="inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">Admissions</Link></li>
         </ul>
 
@@ -100,8 +100,9 @@ export const Navbar = () => {
               Admissions
             </Link>
           </li>
+          <li><Link to="/join-our-community" onClick={() => setOpen(false)} className="block rounded-full bg-accent px-5 py-3 text-center font-semibold text-primary hover:bg-secondary">Vacancies</Link></li>
           {mainLinks.map((item) => (
-            <li key={item.href}><Link to={item.href} onClick={() => setOpen(false)} className={cn("block rounded-lg px-4 py-3 font-medium transition-colors", item.label === "Vacancies" ? "bg-accent text-primary" : "text-foreground hover:bg-secondary")}>{item.label}</Link></li>
+            <li key={item.href}><Link to={item.href} onClick={() => setOpen(false)} className="block rounded-lg px-4 py-3 font-medium text-foreground transition-colors hover:bg-secondary">{item.label}</Link></li>
           ))}
           <MobileGroup label="About" items={aboutLinks} onNavigate={() => setOpen(false)} />
         </ul>
