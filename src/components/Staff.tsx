@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, GraduationCap, Send, Upload, Users } from "lucide-react";
 import { toast } from "sonner";
 import { StaffProfiles } from "@/components/StaffProfiles";
+import { FloatingImageCardStack } from "@/components/FloatingImageCardStack";
 import { academicStaff, supportStaff } from "@/content/schoolCommunity";
 import { PublishedDocuments } from "@/components/PublishedDocuments";
 import { DOCUMENT_CATEGORIES } from "@/lib/publishedDocuments";
@@ -10,10 +11,30 @@ import { useReveal } from "@/hooks/useReveal";
 import { supabase, DOWNLOADS_BUCKET } from "@/lib/supabaseClient";
 import principal from "@/assets/Principal.jpg";
 import deputyPrincipal from "@/assets/staff/IMG_20260515_094921_674.jpg.jpeg";
+import staffGroup from "@/assets/staff/IMG_20260515_093152_984.jpg.jpeg";
+import staffCommunity from "@/assets/staff/IMG_20260515_093545_387.jpg.jpeg";
+import staffOffice from "@/assets/staff/IMG_20260515_094600_384.jpg.jpeg";
+import staffMember from "@/assets/staff/IMG_20260515_095233_669.jpg.jpeg";
+import supportStaffPhoto from "@/assets/staff/support staff.jpeg";
 
 const categories = [
-  { label: "Academic Staff", desc: "Subject specialists across all pathways, including teachers serving as Boarding Mistresses.", profiles: academicStaff },
-  { label: "Support Staff", desc: "Pastoral care, counselling, chaplaincy, administration, catering, and grounds teams.", profiles: supportStaff },
+  {
+    label: "Academic Staff",
+    desc: "Subject specialists across all pathways, including teachers serving as Boarding Mistresses.",
+    profiles: academicStaff,
+    photos: [
+      { src: staffGroup, alt: "School staff gathered outside the school building" },
+      { src: staffCommunity, alt: "Members of the school staff community on campus" },
+      { src: staffOffice, alt: "School staff member in her office" },
+      { src: staffMember, alt: "School staff member seated at her desk" },
+    ],
+  },
+  {
+    label: "Support Staff",
+    desc: "Pastoral care, counselling, chaplaincy, administration, catering, and grounds teams.",
+    profiles: supportStaff,
+    photos: [{ src: supportStaffPhoto, alt: "Apostolic Carmel support staff gathered on campus" }],
+  },
 ];
 
 const leadershipMessages = [
@@ -206,8 +227,8 @@ export const StaffDirectory = () => {
                   key={message.title}
                   className="overflow-hidden rounded-3xl border border-border/60 bg-card shadow-card"
                 >
-                  <div className="grid gap-0 lg:grid-cols-[280px_1fr]">
-                    <div className="relative min-h-[320px]">
+                  <div className={`grid gap-0 ${message.image ? "lg:grid-cols-[280px_1fr]" : ""}`}>
+                    {message.image && <div className="relative min-h-[320px]">
                       <img
                         src={message.image}
                         alt={message.imageAlt}
@@ -220,9 +241,12 @@ export const StaffDirectory = () => {
                         </p>
                         <h4 className="mt-2 font-display text-2xl font-semibold">{message.name}</h4>
                       </div>
-                    </div>
+                    </div>}
 
                     <div className="p-7 md:p-8">
+                      {!message.image && (
+                        <p className="mb-3 text-sm font-semibold text-accent">{message.name} · {message.role}</p>
+                      )}
                       <div
                         className={`mb-5 h-1 w-16 rounded-full ${
                           message.accent === "accent" ? "bg-accent" : "bg-primary"
@@ -250,12 +274,21 @@ export const StaffDirectory = () => {
 
           <div className="mt-10 grid sm:grid-cols-2 gap-5">
             {categories.map((c) => (
-              <article key={c.label} className="p-6 rounded-2xl bg-card border border-border/60 shadow-soft">
+              <article key={c.label} className="min-w-0 p-6 rounded-2xl bg-card border border-border/60 shadow-soft">
                 <div className="w-11 h-11 rounded-full bg-accent-soft text-accent inline-flex items-center justify-center mb-4">
                   <Users size={18} />
                 </div>
                 <h3 className="font-display text-2xl font-semibold text-primary">{c.label}</h3>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{c.desc}</p>
+                <FloatingImageCardStack
+                  className="mt-6"
+                  cards={c.photos.map((photo, index) => ({
+                    src: photo.src,
+                    alt: photo.alt,
+                    label: c.label,
+                    chip: `Photo ${index + 1} of ${c.photos.length}`,
+                  }))}
+                />
                 <StaffProfiles profiles={c.profiles} />
               </article>
             ))}

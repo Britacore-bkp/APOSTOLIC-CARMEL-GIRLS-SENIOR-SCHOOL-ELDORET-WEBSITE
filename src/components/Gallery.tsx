@@ -14,6 +14,19 @@ import g11 from "@/assets/gallery-11.jpg";
 import g12 from "@/assets/gallery-13.jpg";
 import g13 from "@/assets/gallery-12.jpg";
 import g14 from "@/assets/event-cultural.jpg";
+import g15 from "@/assets/gallery/IMG_20260528_150135_556.jpg";
+import g16 from "@/assets/gallery/IMG_20260605_142408_435.jpg";
+import g17 from "@/assets/gallery/IMG_20260605_142433_670.jpg";
+import g18 from "@/assets/gallery/IMG_20260605_145234_484.jpg";
+import g19 from "@/assets/gallery/IMG_20260618_164801_024.jpg";
+import g20 from "@/assets/gallery/IMG_20260712_173906_020.jpg";
+import g21 from "@/assets/gallery/IMG_20260712_173923_796.jpg";
+import g22 from "@/assets/gallery/IMG_20260715_112025_501.jpg";
+import g23 from "@/assets/gallery/IMG_20260808_145107_960.jpg";
+import g24 from "@/assets/gallery/IMG_20261013_145844_838.jpg";
+import g25 from "@/assets/gallery/pm_1790420496475_cmp.jpg";
+import g26 from "@/assets/gallery/pm_1790420551073_cmp.jpg";
+import g27 from "@/assets/gallery/pm_1790420557026_cmp.jpg";
 
 const images = [
   { src: g1, alt: "Aerial view of campus" },
@@ -30,6 +43,19 @@ const images = [
   { src: g12, alt: "Students performing music" },
   { src: g13, alt: "Students in the library" },
   { src: g14, alt: "Cultural event celebration" },
+  { src: g15, alt: "Students and staff gathered on the school grounds" },
+  { src: g16, alt: "Students taking part in an outdoor group activity among the trees" },
+  { src: g17, alt: "Students and staff gathered in a circle outdoors" },
+  { src: g18, alt: "Students caring for the school grounds" },
+  { src: g19, alt: "Students enjoying a group activity on the lawn" },
+  { src: g20, alt: "Students listening to a speaker during a school gathering" },
+  { src: g21, alt: "Students gathered in the school hall" },
+  { src: g22, alt: "Students standing together during a school service" },
+  { src: g23, alt: "Students in colourful dresses gathered with staff outdoors" },
+  { src: g24, alt: "Students and staff celebrating a school award" },
+  { src: g25, alt: "School community attending an assembly in the hall" },
+  { src: g26, alt: "Students and guests posing together on campus" },
+  { src: g27, alt: "Students smiling together outside the school building" },
 ];
 
 export const Gallery = () => {
@@ -113,7 +139,7 @@ export const Gallery = () => {
           </button>
 
           {/* Dots */}
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2">
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex max-w-[calc(100%-2rem)] flex-wrap justify-center gap-2 md:bottom-6">
             {images.map((_, i) => (
               <button
                 key={i}

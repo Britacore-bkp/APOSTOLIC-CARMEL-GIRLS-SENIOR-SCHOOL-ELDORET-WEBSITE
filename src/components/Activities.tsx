@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { useReveal } from "@/hooks/useReveal";
 import sports from "@/assets/activity-sports.jpg";
 import drama from "@/assets/event-cultural.jpg";
-import pe from "@/assets/gallery-10.jpg";
+import performingArts from "@/assets/performingarts.jpg";
 import agriculture1 from "@/assets/activity-agriculture.jpeg";
 import agriculture from "@/assets/activity-agriculture.jpg";
 
@@ -34,10 +34,10 @@ const activities = [
     desc: "Hands-on farming, sustainability projects, and stewardship of the school environment.",
   },
   {
-    img: pe,
-    title: "PE",
-    category: "Physical Education",
-    desc: "Building fit bodies, competitive spirit, and unbreakable teamwork, one game at a time.",
+    img: performingArts,
+    title: "Performing Arts",
+    category: "Arts & Culture",
+    desc: "Through music, dance, and drama, our girls celebrate culture, express their creativity, and build confidence on stage.",
   },
 ];
 
@@ -55,7 +55,7 @@ export const ActivitiesPreview = () => {
               Beyond the classroom, beyond the ordinary.
             </h2>
             <p className="mt-5 text-lg text-muted-foreground">
-              Discover agriculture, sports, athletics, physical education, and environmental projects at at Apostolic Carmel Girls Senior School, Eldoret.
+              Discover agriculture, sports, athletics, performing arts, and environmental projects at Apostolic Carmel Girls Senior School, Eldoret.
             </p>
           </div>
           <Link
