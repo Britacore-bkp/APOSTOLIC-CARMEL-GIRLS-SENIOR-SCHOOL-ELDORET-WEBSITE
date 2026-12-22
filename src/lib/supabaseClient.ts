@@ -72,6 +72,7 @@ export type StaffApplicationRow = {
   qualification: string;
   experience: string;
   cv_file_name: string | null;
+  cv_file_path?: string | null;
   read: boolean;
   created_at?: string;
 };

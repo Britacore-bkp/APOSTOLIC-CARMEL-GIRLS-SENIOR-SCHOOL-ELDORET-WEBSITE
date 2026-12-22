@@ -67,9 +67,12 @@ create table if not exists public.staff_applications (
   qualification text not null,
   experience text not null,
   cv_file_name text,
+  cv_file_path text,
   read boolean not null default false,
   created_at timestamptz not null default now()
 );
+
+alter table public.staff_applications add column if not exists cv_file_path text;
 
 create index if not exists events_sort_order_idx on public.events (sort_order);
 create index if not exists events_published_sort_order_idx on public.events (published, sort_order);

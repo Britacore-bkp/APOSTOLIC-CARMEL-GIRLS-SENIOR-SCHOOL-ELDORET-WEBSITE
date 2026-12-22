@@ -343,6 +343,7 @@ export const JoinOurCommunitySection = ({ sticky = false }: { sticky?: boolean }
     file: File | null;
   }) => {
     let cv_file_name: string | null = null;
+    let cv_file_path: string | null = null;
 
     if (file) {
       const path = `applications/${Date.now()}-${file.name}`;
@@ -354,6 +355,7 @@ export const JoinOurCommunitySection = ({ sticky = false }: { sticky?: boolean }
         return { ok: false };
       }
       cv_file_name = file.name;
+      cv_file_path = path;
     }
 
     const { error } = await supabase.from("staff_applications").insert({
@@ -361,6 +363,7 @@ export const JoinOurCommunitySection = ({ sticky = false }: { sticky?: boolean }
       qualification: qualificationSummary,
       experience: experienceSummary,
       cv_file_name,
+      cv_file_path,
     });
 
     if (error) {

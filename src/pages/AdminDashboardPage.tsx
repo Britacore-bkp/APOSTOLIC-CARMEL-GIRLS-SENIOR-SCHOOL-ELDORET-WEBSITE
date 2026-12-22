@@ -161,6 +161,28 @@ const AdminDashboardPage = () => {
     setApplications((items) => items.filter((i) => i.id !== id));
   };
 
+  const downloadApplicationFile = async (application: StaffApplicationRow) => {
+    if (!application.cv_file_name) return;
+    let path = application.cv_file_path;
+    // Older submissions stored only the original filename; uploaded objects use a timestamped path.
+    if (!path) {
+      const { data, error } = await supabase.storage.from(DOWNLOADS_BUCKET).list("applications");
+      if (error) return toast({ title: "Could not find attachment", description: error.message, variant: "destructive" });
+      const match = (data ?? [])
+        .filter((item) => item.name.endsWith(`-${application.cv_file_name}`))
+        .sort((a, b) => b.name.localeCompare(a.name))[0];
+      if (!match) return toast({ title: "Attachment not found", description: "This older application has no matching uploaded file in storage.", variant: "destructive" });
+      path = `applications/${match.name}`;
+    }
+    const { data, error } = await supabase.storage.from(DOWNLOADS_BUCKET).createSignedUrl(path, 60, { download: application.cv_file_name });
+    if (error || !data?.signedUrl) return toast({ title: "Download failed", description: error?.message ?? "Could not create a download link.", variant: "destructive" });
+    const link = document.createElement("a");
+    link.href = data.signedUrl;
+    link.download = application.cv_file_name;
+    link.rel = "noopener";
+    document.body.appendChild(link); link.click(); link.remove();
+  };
+
   const publishedEvents = useMemo(() => events.filter((i) => i.published), [events]);
   const publishedDownloads = useMemo(() => downloads.filter((i) => i.published), [downloads]);
 
@@ -593,7 +615,7 @@ const AdminDashboardPage = () => {
                           <div><dt className="text-xs uppercase tracking-wider text-muted-foreground">Email</dt><dd className="text-foreground/85">{contactEmail}</dd></div>
                           <div><dt className="text-xs uppercase tracking-wider text-muted-foreground">Phone</dt><dd className="text-foreground/85">{contactPhone}</dd></div>
                           <div><dt className="text-xs uppercase tracking-wider text-muted-foreground">Role / Focus</dt><dd className="text-foreground/85">{role}</dd></div>
-                          <div><dt className="text-xs uppercase tracking-wider text-muted-foreground">Document</dt><dd className="flex items-center gap-1.5 text-foreground/85"><FileText size={13} className="text-accent" />{a.cv_file_name || "Not attached"}</dd></div>
+                          <div><dt className="text-xs uppercase tracking-wider text-muted-foreground">Document</dt><dd className="flex flex-wrap items-center gap-2 text-foreground/85"><span className="inline-flex min-w-0 items-center gap-1.5"><FileText size={13} className="shrink-0 text-accent" /><span className="break-all">{a.cv_file_name || "Not attached"}</span></span>{a.cv_file_name && <button type="button" onClick={() => void downloadApplicationFile(a)} className="inline-flex shrink-0 items-center gap-1 rounded-full border border-primary/20 px-2.5 py-1 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"><Download size={13} />Download</button>}</dd></div>
                         </dl>
                         <div className="mt-4 grid gap-4 xl:grid-cols-2">
                           <div className="rounded-md border border-border/70 bg-card p-3">
