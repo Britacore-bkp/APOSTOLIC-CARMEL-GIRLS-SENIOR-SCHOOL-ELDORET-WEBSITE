@@ -17,7 +17,7 @@ import {
   Upload,
   UserPlus,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import {
   DOWNLOADS_BUCKET,
@@ -60,6 +60,8 @@ const parseLabeledLines = (text: string) =>
     }, {});
 
 const AdminDashboardPage = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const section = searchParams.get("section") ?? "overview";
   const [authed, setAuthed] = useState<boolean | null>(null);
   const [email, setEmail] = useState("");
   const [events, setEvents] = useState<EventRow[]>([]);
@@ -161,6 +163,27 @@ const AdminDashboardPage = () => {
 
   const publishedEvents = useMemo(() => events.filter((i) => i.published), [events]);
   const publishedDownloads = useMemo(() => downloads.filter((i) => i.published), [downloads]);
+
+  const exportRows: Record<string, Record<string, unknown>[]> = {
+    events: events, downloads, messages, applications, admissions, alumni,
+  };
+  const sectionTitle = ({ events: "Events Calendar", downloads: "Downloads", messages: "Contact Messages", applications: "Staff Applications", admissions: "Student Admissions", alumni: "Alumni Association" } as Record<string, string>)[section] ?? "Dashboard";
+  const exportData = (format: "csv" | "pdf") => {
+    const rows = exportRows[section] ?? Object.entries(exportRows).flatMap(([key, value]) => value.map((row) => ({ section: key, ...row })));
+    if (format === "pdf") {
+      const printable = window.open("", "_blank");
+      if (!printable) return toast({ title: "Allow pop-ups to create the PDF", variant: "destructive" });
+      const esc = (v: unknown) => String(v ?? "").replace(/[&<>\"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" })[c]!);
+      printable.document.write(`<html><head><title>${sectionTitle}</title><style>body{font:12px Arial;padding:24px}h1{color:#6b1533}article{border-bottom:1px solid #ccc;padding:10px 0;white-space:pre-wrap}</style></head><body><h1>${sectionTitle}</h1>${rows.map((row) => `<article>${esc(Object.entries(row).filter(([k]) => k !== "id").map(([k,v]) => `${k.replaceAll("_", " ")}: ${Array.isArray(v) ? v.join(", ") : v ?? ""}`).join("\n"))}</article>`).join("")}</body></html>`);
+      printable.document.close(); printable.focus(); printable.print();
+      return;
+    }
+    const columns = [...new Set(rows.flatMap((row) => Object.keys(row)))];
+    const cell = (v: unknown) => `"${String(Array.isArray(v) ? v.join("; ") : v ?? "").replace(/"/g, '""')}"`;
+    const csv = [columns.map(cell).join(","), ...rows.map((row) => columns.map((key) => cell(row[key])).join(","))].join("\r\n");
+    const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
+    const anchor = document.createElement("a"); anchor.href = url; anchor.download = `${section === "overview" ? "dashboard" : sectionTitle.toLowerCase().replaceAll(" ", "-")}.csv`; anchor.click(); URL.revokeObjectURL(url);
+  };
 
   const updateEvent = (id: string, patch: Partial<EventRow>) =>
     setEvents((items) => items.map((item) => (item.id === id ? { ...item, ...patch } : item)));
@@ -358,17 +381,19 @@ const AdminDashboardPage = () => {
 
       <section className="container py-8 md:py-10">
         <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-          <Stat label="Published events" value={publishedEvents.length} icon={Calendar} />
-          <Stat label="Visible downloads" value={publishedDownloads.length} icon={Download} />
-          <Stat label="Unread messages" value={messages.filter((m) => !m.read).length} icon={Mail} />
-          <Stat label="New applications" value={applications.filter((a) => !a.read).length} icon={UserPlus} />
-          <Stat label="New admissions" value={admissions.filter((a) => !a.read).length} icon={GraduationCap} />
-          <Stat label="Alumni signups" value={alumni.filter((a) => !a.read).length} icon={Heart} />
+          <Stat label="Published events" value={publishedEvents.length} icon={Calendar} section="events" onClick={() => setSearchParams({ section: "events" })} />
+          <Stat label="Visible downloads" value={publishedDownloads.length} icon={Download} section="downloads" onClick={() => setSearchParams({ section: "downloads" })} />
+          <Stat label="Unread messages" value={messages.filter((m) => !m.read).length} icon={Mail} section="messages" onClick={() => setSearchParams({ section: "messages" })} />
+          <Stat label="New applications" value={applications.filter((a) => !a.read).length} icon={UserPlus} section="applications" onClick={() => setSearchParams({ section: "applications" })} />
+          <Stat label="New admissions" value={admissions.filter((a) => !a.read).length} icon={GraduationCap} section="admissions" onClick={() => setSearchParams({ section: "admissions" })} />
+          <Stat label="Alumni signups" value={alumni.filter((a) => !a.read).length} icon={Heart} section="alumni" onClick={() => setSearchParams({ section: "alumni" })} />
         </div>
 
-        <div className="grid gap-6 xl:grid-cols-[minmax(0,1.1fr)_minmax(360px,0.9fr)]">
+        {section !== "overview" && <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border/70 bg-card p-4"><div><p className="text-sm text-muted-foreground">Admin section</p><h2 className="font-display text-xl font-semibold text-primary">{sectionTitle}</h2></div><div className="flex gap-2"><button onClick={() => exportData("csv")} className="rounded-full border border-primary/20 px-4 py-2 text-sm font-semibold text-primary">Download CSV</button><button onClick={() => exportData("pdf")} className="rounded-full border border-primary/20 px-4 py-2 text-sm font-semibold text-primary">Print / Save PDF</button><button onClick={() => setSearchParams({})} className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Overview</button></div></div>}
+
+        <div className={cn("grid gap-6", section === "overview" ? "xl:grid-cols-[minmax(0,1.1fr)_minmax(360px,0.9fr)]" : "grid-cols-1")}>
           <div className="grid gap-6">
-            <section className="rounded-lg border border-border/70 bg-card p-5 shadow-card md:p-6">
+            <section hidden={section !== "overview" && section !== "events"} className="rounded-lg border border-border/70 bg-card p-5 shadow-card md:p-6">
               <SectionTitle
                 icon={Calendar}
                 title="Events Calendar"
@@ -408,7 +433,7 @@ const AdminDashboardPage = () => {
               </div>
             </section>
 
-            <section className="rounded-lg border border-border/70 bg-card p-5 shadow-card md:p-6">
+            <section hidden={section !== "overview" && section !== "downloads"} className="rounded-lg border border-border/70 bg-card p-5 shadow-card md:p-6">
               <SectionTitle
                 icon={Download}
                 title="Downloads"
@@ -467,7 +492,7 @@ const AdminDashboardPage = () => {
               </div>
             </section>
 
-            <section className="rounded-lg border border-border/70 bg-card p-5 shadow-card md:p-6">
+            <section hidden={section !== "overview" && section !== "messages"} className="rounded-lg border border-border/70 bg-card p-5 shadow-card md:p-6">
               <div className="flex gap-3">
                 <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
                   <Inbox size={18} />
@@ -514,7 +539,7 @@ const AdminDashboardPage = () => {
               </div>
             </section>
 
-            <section className="rounded-lg border border-border/70 bg-card p-5 shadow-card md:p-6">
+            <section hidden={section !== "overview" && section !== "applications"} className="rounded-lg border border-border/70 bg-card p-5 shadow-card md:p-6">
               <div className="flex gap-3">
                 <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
                   <UserPlus size={18} />
@@ -592,7 +617,7 @@ const AdminDashboardPage = () => {
               </div>
             </section>
 
-            <section className="rounded-lg border border-border/70 bg-card p-5 shadow-card md:p-6">
+            <section hidden={section !== "overview" && section !== "admissions"} className="rounded-lg border border-border/70 bg-card p-5 shadow-card md:p-6">
               <div className="flex gap-3">
                 <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
                   <GraduationCap size={18} />
@@ -646,7 +671,7 @@ const AdminDashboardPage = () => {
               </div>
             </section>
 
-            <section className="rounded-lg border border-border/70 bg-card p-5 shadow-card md:p-6">
+            <section hidden={section !== "overview" && section !== "alumni"} className="rounded-lg border border-border/70 bg-card p-5 shadow-card md:p-6">
               <div className="flex gap-3">
                 <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
                   <Heart size={18} />
@@ -703,7 +728,7 @@ const AdminDashboardPage = () => {
             </section>
           </div>
 
-          <aside className="rounded-lg border border-border/70 bg-card p-5 shadow-card md:p-6 xl:sticky xl:top-28 xl:self-start">
+          <aside hidden={section !== "overview"} className="rounded-lg border border-border/70 bg-card p-5 shadow-card md:p-6 xl:sticky xl:top-28 xl:self-start">
             <div className="mb-6 flex items-center gap-3">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent-soft text-accent">
                 <ImagePlus size={18} />
@@ -806,8 +831,8 @@ const SignIn = () => {
   );
 };
 
-const Stat = ({ label, value, icon: Icon }: { label: string; value: number; icon: typeof Calendar }) => (
-  <div className="rounded-lg border border-border/70 bg-card p-5 shadow-soft">
+const Stat = ({ label, value, icon: Icon, section, onClick }: { label: string; value: number; icon: typeof Calendar; section: string; onClick: () => void }) => (
+  <Link to={`/admin?section=${section}`} onClick={(event) => { event.preventDefault(); onClick(); }} className="rounded-lg border border-border/70 bg-card p-5 text-left shadow-soft transition hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
     <div className="flex items-center justify-between gap-4">
       <div>
         <p className="text-sm text-muted-foreground">{label}</p>
@@ -817,7 +842,7 @@ const Stat = ({ label, value, icon: Icon }: { label: string; value: number; icon
         <Icon size={19} />
       </span>
     </div>
-  </div>
+  </Link>
 );
 
 const SectionTitle = ({
@@ -893,3 +918,4 @@ const ItemActions = ({
 );
 
 export default AdminDashboardPage;
+
