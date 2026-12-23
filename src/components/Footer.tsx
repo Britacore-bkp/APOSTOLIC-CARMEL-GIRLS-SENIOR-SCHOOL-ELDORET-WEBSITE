@@ -66,14 +66,16 @@ export const Footer = () => {
 
             <div className="flex gap-3 mt-7">
               {[
-                { Icon: Facebook, label: "Facebook" },
+                { Icon: Facebook, label: "Facebook", href: "https://www.facebook.com/share/1Cx8ca4gkq/" },
                 { Icon: Instagram, label: "Instagram" },
-                { Icon: TikTokIcon, label: "TikTok" },
+                { Icon: TikTokIcon, label: "TikTok", href: "https://www.tiktok.com/@apostoliccarmel_eldoret?_r=1&_t=ZS-9CSV0q7YeXA" },
                 { Icon: XIcon, label: "X" },
-              ].map(({ Icon, label }) => (
+              ].map(({ Icon, label, href }) => (
                 <a
                   key={label}
-                  href="#"
+                  href={href ?? "#"}
+                  target={href ? "_blank" : undefined}
+                  rel={href ? "noreferrer" : undefined}
                   className="w-10 h-10 rounded-full border border-white/15 inline-flex items-center justify-center hover:bg-accent hover:border-accent transition-all duration-300"
                   aria-label={label}
                 >
